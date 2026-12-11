@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { expect, Page } from '@playwright/test';
 
 export class HomePage {
   readonly page: Page;
@@ -15,7 +15,26 @@ export class HomePage {
     await this.page.getByRole('link', { name: 'Signup / Login' }).click();
    
   }
+  async productsClick() {
+    await this.page.click('a[href="/products"]');
+     await expect(this.page).toHaveURL(/\/products$/);
+  }
+  
+    async searchProduct(name: string) {
+    await this.page
+        .getByPlaceholder('Search Product')
+        .fill(name);
+}
 
+  async clickSearch() {
+    await this.page.locator('#submit_search').click();
+   }
+
+   async clickProduct(name: string) {
+     await this.page.click(`text=${name}`);
+   }  
+  }
+  
+   
  
 
-}
